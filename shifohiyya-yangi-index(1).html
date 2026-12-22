@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#063c32">
+<title>Shifohiyya — Arab tili mashqlari</title>
+<style>
+:root{--green:#075b46;--deep:#063c32;--gold:#c7a45a;--cream:#f7f3e8;--ink:#24352f;--muted:#718078;--line:#e8dfcc}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}header{background:linear-gradient(135deg,var(--deep),var(--green));color:white;text-align:center;padding:25px 16px 22px;border-bottom:4px solid var(--gold)}header .orn{color:#e2c783;letter-spacing:7px}h1{font: bold 29px Georgia,serif;margin:7px 0 4px}header p{margin:0;color:#e0e9e3;font-size:13px}main{max-width:900px;margin:auto;padding:17px 13px 42px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 5px 18px #173b2809}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.stat{background:#f4f0e4;border-radius:10px;padding:9px 12px;font-size:12px}.stat b{display:block;color:var(--green);font-size:18px}h2{font-size:18px;color:var(--deep);margin:18px 2px 11px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:180px}input{font:inherit;padding:11px 12px;border:1px solid #d9d2c2;border-radius:10px;min-width:0;width:100%}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white}.secondary{background:#eee9dc;color:var(--deep)}button:disabled{opacity:.5;cursor:not-allowed}.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.lesson{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--ink);min-height:74px}.lesson strong{display:block;color:var(--green)}.lesson small{color:var(--muted)}.lesson.locked{background:#f2efe7;color:#777}.panel{display:none}.panel.active{display:block}.topline{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.word{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 3px;border-bottom:1px solid #f0ecdf}.arabic{font-size:25px;direction:rtl;color:var(--deep);font-family:"Noto Naskh Arabic","Amiri",serif}.translation{font-size:14px;text-align:right}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab.active{background:var(--gold);color:#172b24}.quizbox{margin-top:14px;padding:15px;background:#f7f5ed;border-radius:12px}.question{font-size:19px;margin:12px 0}.answers{display:grid;gap:8px}.answers button{background:#fff;color:var(--ink);border:1px solid #ded8c8;text-align:left}.answers button.correct{background:#e1f3e8;border-color:#4d9b70}.answers button.wrong{background:#fae8e3;border-color:#c97b68}.feedback{min-height:24px;margin:10px 0;font-weight:600}.progress{height:7px;background:#e9e4d6;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}.flash{padding:25px 12px;text-align:center;background:#f7f5ed;border-radius:13px;margin:12px 0}.flash .arabic{font-size:40px}.notice{font-size:13px;color:var(--muted);line-height:1.55}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #eee8dc}footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
+</style></head>
+<body><header><div class="orn">۞ ﷽ ۞</div><h1>Shifohiyya</h1><p>Arab tilini bosqichma-bosqich o‘rganish platformasi</p></header>
+<main>
+<section class="card"><b>Assalomu alaykum!</b><p style="margin:7px 0 0;font-size:14px">Darsni tanlang, lug‘atlarni yodlang va testlar bilan bilimingizni mustahkamlang.</p><div class="stats"><div class="stat"><b id="lessonCount">51</b> dars rejalashtirilgan</div><div class="stat"><b id="wordCount">0</b> lug‘at birligi</div><div class="stat"><b id="score">0</b> to‘g‘ri javob</div></div></section>
+<section class="card"><div class="topline"><h2 style="margin:0">Darslar</h2><span class="notice">Mavjud darsni tanlang</span></div><div class="toolbar"><input id="search" placeholder="Darsni qidirish..." aria-label="Darsni qidirish"></div><div class="lessons" id="lessonList"></div></section>
+<section class="card panel" id="panel"><div class="topline"><h2 id="lessonTitle" style="margin:0"></h2><button class="secondary" onclick="closeLesson()">← Darslarga qaytish</button></div><div class="tabs"><button class="tab active" id="vocabTab" onclick="showTab('vocab')">Lug‘at</button><button class="tab secondary" id="flashTab" onclick="showTab('flash')">Kartochkalar</button><button class="tab secondary" id="quizTab" onclick="showTab('quiz')">Test</button></div><div id="vocabView"></div><div id="flashView" hidden><div class="flash"><div class="arabic" id="flashArabic"></div><p id="flashTranslation" hidden></p></div><div class="toolbar" style="justify-content:center"><button class="secondary" onclick="flipFlash()">Tarjimani ko‘rsatish</button><button onclick="nextFlash()">Keyingi so‘z →</button></div><p class="notice" id="flashCount" style="text-align:center"></p></div><div id="quizView" hidden><div class="quizbox"><div class="topline"><b>Bilimingizni sinab ko‘ring</b><span id="qnum"></span></div><div class="progress"><span id="bar"></span></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button id="next" onclick="nextQuestion()" style="display:none">Keyingi savol</button></div></div></section>
+<section class="card"><h2>Umumiy reyting</h2><p class="notice">Faqat taxallus kiriting. Ism-familiya, telefon yoki boshqa shaxsiy ma’lumotlarni yozmang.</p><div class="toolbar"><input id="nickname" maxlength="20" placeholder="Taxallusingiz (2–20 belgi)"><button onclick="submitScore()">Natijani yuborish</button></div><p class="notice" id="leaderMessage">Reytingni ko‘rish uchun internet kerak.</p><div id="leaderboard"></div><button class="secondary" onclick="loadLeaderboard()">Reytingni yangilash</button></section>
+<footer>Manba: Ahmad Hodi Maqsudiy, «Og‘zaki darslar», 1-qism. 15–20-darslar 37–56-betlardan kiritildi; qolgan darslar manba bilan tekshirilgach qo‘shiladi.</footer>
+</main>
+<script>
+// 1–6 va 15–20-darslar kiritilgan; boshqa darslar manba tekshiruvidan keyin to‘ldiriladi.
+const lessons=[
+{n:1,name:"Muzakkar",words:[["هُوَ","u (muzakkar)"],["هُمْ","ular (m. r.)"],["أَنْتَ","sen"],["أَنْتُمْ","sizlar"],["أَنَا","men"],["نَحْنُ","biz"],["كَبِيرٌ","katta"],["كِبَارٌ","kattalar"],["صَغِيرٌ","kichik"],["صِغَارٌ","kichiklar"],["طَوِيلٌ","uzun"],["طِوَالٌ","uzunlar"],["قَصِيرٌ","qisqa"],["قِصَارٌ","qisqalar"]]},
+{n:2,name:"Muannas",words:[["هِيَ","u (muannas)"],["هُنَّ","ular (m. s.)"],["أَنْتِ","sen (m. s.)"],["أَنْتُنَّ","sizlar (m. s.)"],["أَنَا","men"],["نَحْنُ","biz"],["كَبِيرَةٌ","katta (muannas)"],["كَبِيرَاتٌ","kattalar (muannas)"],["صَغِيرَةٌ","kichik (muannas)"],["صَغِيرَاتٌ","kichiklar (muannas)"],["طَوِيلَةٌ","uzun (muannas)"],["طَوِيلَاتٌ","uzunlar (muannas)"],["قَصِيرَةٌ","qisqa (muannas)"],["قَصِيرَاتٌ","qisqalar (muannas)"]]},
+{n:3,name:"Ko‘rsatish olmoshlari va sifatlar",words:[["هَذَا","bu"],["هَذِهِ","bu (muannas)"],["هَؤُلَاءِ","bular"],["ذَاكَ","anavi"],["تِلْكَ","anavi (muannas)"],["أُولَئِكَ","anavilar"],["غَنِيٌّ","boy"],["أَغْنِيَاءُ","boylar"],["فَقِيرٌ","kambag‘al"],["فُقَرَاءُ","kambag‘allar"],["رَجُلٌ","erkak kishi"],["رِجَالٌ","kishilar"],["اِمْرَأَةٌ","ayol"],["نِسَاءٌ","ayollar"]]},
+{n:4,name:"Insonlar va kasblar",words:[["إِنْسَانٌ","kishi"],["أُنَاسٌ","kishilar"],["شَيْخٌ","qariya"],["شُيُوخٌ","qariyalar"],["عَجُوزٌ","kampir"],["عَجَائِزُ","kampirlar"],["شَابٌّ","yigit"],["شُبَّانٌ","yigitlar"],["وَلَدٌ","bola"],["أَوْلَادٌ","bolalar"],["خَادِمٌ","xizmatchi"],["خُدَّامٌ","xizmatchilar"],["عَالِمٌ","olim"],["عُلَمَاءُ","olimlar"],["جَاهِلٌ","johil"],["جُهَلَاءُ","johillar"]]},
+{n:5,name:"Sifatlar",words:[["عَاقِلٌ","aqlli"],["عُقَلَاءُ","aqllilar"],["سَفِيهٌ","telba, aqli past"],["سُفَهَاءُ","telbalar"],["ذَكِيٌّ","dono, ziyrak"],["أَذْكِيَاءُ","donolar"],["غَبِيٌّ","tentak"],["أَغْبِيَاءُ","tentaklar"],["سَمِينٌ","semiz"],["سِمَانٌ","semizlar"],["نَحِيفٌ","oriq"],["نِحَافٌ","oriqlar"],["قَوِيٌّ","kuchli"],["أَقْوِيَاءُ","kuchlilar"],["ضَعِيفٌ","kuchsiz"],["ضُعَفَاءُ","kuchsizlar"],["صَحِيحٌ","sog‘lom"],["أَصِحَّاءُ","sog‘lomlar"],["مَرِيضٌ","bemor"],["مَرْضَى","bemorlar"]]},
+{n:6,name:"Do‘stlik va egalik qo‘shimchalari",words:[["صَدِيقٌ","do‘st"],["أَصْدِقَاءُ","do‘stlar"],["عَدُوٌّ","dushman"],["أَعْدَاءُ","dushmanlar"],["جَارٌ","qo‘shni"],["جِيرَانٌ","qo‘shnilar"],["ضَيْفٌ","mehmon"],["ضُيُوفٌ","mehmonlar"],["صَدِيقَةٌ","dugona / ayol do‘st"],["عَدُوَّةٌ","dushman (muannas)"],["جَارَةٌ","qo‘shni (muannas)"],["ضَيْفَةٌ","mehmon (muannas)"],["هُ","uning"],["هَا","uning (muannas)"],["هُمْ","ularning"],["هُنَّ","ularning (muannas)"],["كَ","sening"],["كِ","sening (muannas)"],["كُمْ","sizlarning"],["كُنَّ","sizlarning (muannas)"],["ي","mening"],["نَا","bizning"]]},
+
+// 15–20-darslar: Ahmad Hodi Maqsudiy, «Og‘zaki darslar», 1-qism, 37–56-betlar.
+// Lug‘atlar kitobdagi birlik/ko‘plik shakllari va izohlar asosida kiritildi.
+{n:15,pages:"37–39-bet",name:"Podshoh, vazir va sifatlar",words:[
+["مَلِكٌ","podshoh","birlik; ko‘pligi: مُلُوكٌ"],["مُلُوكٌ","podshohlar","ko‘plik; birligi: مَلِكٌ"],
+["وَزِيرٌ","vazir","birlik; ko‘pligi: وُزَرَاءُ"],["وُزَرَاءُ","vazirlar","ko‘plik; birligi: وَزِيرٌ"],
+["أَمِيرٌ","amir","birlik; ko‘pligi: أُمَرَاءُ"],["أُمَرَاءُ","amirlar","ko‘plik; birligi: أَمِيرٌ"],
+["سَيِّدٌ","sayyid, xo‘ja","birlik; ko‘pligi: سَادَةٌ"],["سَادَةٌ","sayyidlar, xo‘jalar","ko‘plik; birligi: سَيِّدٌ"],
+["أَعْزَبُ","uylanmagan, bo‘ydoq","ko‘pligi: أَعْزَابٌ"],["أَعْزَابٌ","uylanmaganlar, bo‘ydoqlar","birligi: أَعْزَبُ"],
+["مُتَأَهِّلٌ","oila qurgan, uylangan","ko‘pligi: مُتَأَهِّلُونَ"],["مُتَأَهِّلُونَ","oila qurganlar","birligi: مُتَأَهِّلٌ"],
+["مَشْغُولٌ","mashg‘ul, band","ko‘pligi: مَشْغُولُونَ"],["مَشْغُولُونَ","mashg‘ullar, bandlar","birligi: مَشْغُولٌ"],
+["مَشْهُورٌ","mashhur","ko‘pligi: مَشْهُورُونَ"],["مَشْهُورُونَ","mashhurlar","birligi: مَشْهُورٌ"],
+["عَادِلٌ","adolatli"],["ظَالِمٌ","zolim"],["بَخِيلٌ","baxil"],["سَخِيٌّ","saxiy"],
+["كَسْلَانُ","dangasa"],["بَطَّالٌ","bekorchi"],["خَيَّاطٌ","tikuvchi"],["نَجَّارٌ","duradgor"],["حَدَّادٌ","temirchi"],["تَاجِرٌ","savdogar"],["حَمَّالٌ","yuk tashuvchi"],["دَلَّالٌ","dallol"]]},
+{n:16,pages:"40–42-bet",name:"Shahar, qishloq va uy",words:[
+["بَلَدٌ","shahar, mamlakat","ko‘pligi: بِلَادٌ"],["بِلَادٌ","shaharlar, mamlakatlar","birligi: بَلَدٌ"],
+["قَرْيَةٌ","qishloq","ko‘pligi: قُرًى"],["قُرًى","qishloqlar","birligi: قَرْيَةٌ"],
+["مَكْتَبٌ","idora, ofis; maktab","ko‘pligi: مَكَاتِبُ"],["مَكَاتِبُ","idoralar, ofislar","birligi: مَكْتَبٌ"],
+["كُتَّابٌ","boshlang‘ich maktab","ko‘pligi: كَتَاتِيبُ"],["كَتَاتِيبُ","boshlang‘ich maktablar","birligi: كُتَّابٌ"],
+["مَدْرَسَةٌ","madrasa, maktab","ko‘pligi: مَدَارِسُ"],["مَدَارِسُ","madrasalar, maktablar","birligi: مَدْرَسَةٌ"],
+["بَيْتٌ","uy","ko‘pligi: بُيُوتٌ"],["بُيُوتٌ","uylar","birligi: بَيْتٌ"],
+["حُجْرَةٌ","xona","ko‘pligi: حُجُرَاتٌ"],["حُجُرَاتٌ","xonalar","birligi: حُجْرَةٌ"],
+["بَابٌ","eshik","ko‘pligi: أَبْوَابٌ"],["أَبْوَابٌ","eshiklar","birligi: بَابٌ"],
+["كُوَّةٌ","kichkina deraza","ko‘pligi: كُوًى"],["نَافِذَةٌ","deraza","ko‘pligi: نَوَافِذُ"],["شُبَّاكٌ","deraza, tuynuk","ko‘pligi: شَبَابِيكُ"],
+["وَاسِعٌ","keng"],["ضَيِّقٌ","tor"],["قَرِيبٌ","yaqin"],["بَعِيدٌ","uzoq"],["مَفْتُوحٌ","ochiq"],["مُغْلَقٌ","yopiq"]]},
+{n:17,pages:"43–45-bet",name:"Masjid, mahalla va bozor",words:[
+["مَسْجِدٌ","masjid","ko‘pligi: مَسَاجِدُ"],["مَسَاجِدُ","masjidlar","birligi: مَسْجِدٌ"],
+["مَنَارَةٌ","minora","ko‘pligi: مَنَاوِرُ"],["مَنَاوِرُ","minoralar","birligi: مَنَارَةٌ"],
+["مَحَلَّةٌ","mahalla","ko‘pligi: مَحَلَّاتٌ"],["مَحَلَّاتٌ","mahallalar","birligi: مَحَلَّةٌ"],
+["زُقَاقٌ","tor ko‘cha","ko‘pligi: أَزِقَّةٌ"],["أَزِقَّةٌ","tor ko‘chalar","birligi: زُقَاقٌ"],
+["سُوقٌ","bozor","ko‘pligi: أَسْوَاقٌ"],["أَسْوَاقٌ","bozorlar","birligi: سُوقٌ"],
+["دُكَّانٌ","do‘kon","ko‘pligi: دَكَاكِينُ"],["دَكَاكِينُ","do‘konlar","birligi: دُكَّانٌ"],
+["عَرْصَةٌ","hovli, sahn","ko‘pligi: عِرَاصٌ"],["صُفَّةٌ","suffa, ayvon","ko‘pligi: صُفَفٌ"],
+["حَدِيقَةٌ","bog‘","ko‘pligi: حَدَائِقُ"],
+["مُدَوَّرٌ","yumaloq"],["مُرَبَّعٌ","to‘rtburchak"],["مُثَلَّثٌ","uchburchak"],["مُسْتَطِيلٌ","uzunchoq, to‘g‘ri to‘rtburchak shaklli"],
+["نَعَمْ","ha"],["لَا","yo‘q"],["هَلْ","so‘roq yuklamasi"],["أَوْ لَا؟","yoki yo‘qmi?"],
+["إِمَامٌ","imom"],["مُؤَذِّنٌ","muazzin"],["مُعَلِّمٌ","muallim, o‘qituvchi"]]},
+{n:18,pages:"46–49-bet",name:"Kitob va o‘quv jihozlari",words:[
+["كِتَابٌ","kitob","ko‘pligi: كُتُبٌ"],["كُتُبٌ","kitoblar","birligi: كِتَابٌ"],
+["دَفْتَرٌ","daftar","ko‘pligi: دَفَاتِرُ"],["دَفَاتِرُ","daftarlar","birligi: دَفْتَرٌ"],
+["صَحِيفَةٌ","sahifa, varaq","ko‘pligi: صُحُفٌ"],["صُحُفٌ","sahifalar, varaqlar","birligi: صَحِيفَةٌ"],
+["غِلَافٌ","muqova, g‘ilof","ko‘pligi: غُلُفٌ"],["غُلُفٌ","muqovalar, g‘iloflar","birligi: غِلَافٌ"],
+["قَلَمٌ","qalam","ko‘pligi: أَقْلَامٌ"],["أَقْلَامٌ","qalamlar","birligi: قَلَمٌ"],
+["حِبْرٌ","siyoh","ko‘pligi: أَحْبَارٌ"],["أَحْبَارٌ","siyohlar","birligi: حِبْرٌ"],
+["مِحْبَرَةٌ","siyohdon","ko‘pligi: مَحَابِرُ"],["مَحَابِرُ","siyohdonlar","birligi: مِحْبَرَةٌ"],
+["صُنْدُوقٌ","sandiq","ko‘pligi: صَنَادِيقُ"],["صَنَادِيقُ","sandqlar","birligi: صُنْدُوقٌ"],
+["جَدِيدٌ","yangi"],["عَتِيقٌ","eski"],["كَثِيرٌ","ko‘p"],["قَلِيلٌ","oz"],["أَيْضًا","yana, ham"],["فَقَطْ","faqat"],
+["لِبَكْرٍ","Bakrga tegishli, Bakrniki"],["لَهُ","unga tegishli, uniki"],["لَكَ","senga tegishli, seniki"],["لِي","menga tegishli, meniki"],
+["لَيْسَ لَهُ","unga tegishli emas"],["لَيْسَ لَكَ","senga tegishli emas"],["لَيْسَ لِي","menga tegishli emas"],["هَلْ لَكَ؟","sening ...ing bormi? / senga tegishlimi?"]]},
+{n:19,pages:"50–52-bet",name:"Narsalar va ularning sifatlari",words:[
+["شَيْءٌ","narsa","ko‘pligi: أَشْيَاءُ"],["أَشْيَاءُ","narsalar","birligi: شَيْءٌ"],
+["شَجَرٌ","daraxt","ko‘pligi: أَشْجَارٌ"],["أَشْجَارٌ","daraxtlar","birligi: شَجَرٌ"],
+["حَجَرٌ","tosh","ko‘pligi: أَحْجَارٌ"],["أَحْجَارٌ","toshlar","birligi: حَجَرٌ"],
+["طِينٌ","loy","ko‘pligi: أَطْيَانٌ"],["أَطْيَانٌ","loylar","birligi: طِينٌ"],
+["قُطْنٌ","paxta","ko‘pligi: أَقْطَانٌ"],["أَقْطَانٌ","paxtalar","birligi: قُطْنٌ"],
+["لَوْحٌ","taxta, lavha","ko‘pligi: أَلْوَاحٌ"],["أَلْوَاحٌ","taxtalar, lavhalar","birligi: لَوْحٌ"],
+["حَبْلٌ","arqon, ip","ko‘pligi: أَحْبَالٌ"],["أَحْبَالٌ","arqonlar","birligi: حَبْلٌ"],
+["عَصًا","hassa, aso","ko‘pligi: عِصِيٌّ"],["عِصِيٌّ","hassalar, asolar","birligi: عَصًا"],
+["لَيِّنٌ","yumshoq"],["صُلْبٌ","qattiq"],["مُسْتَقِيمٌ","to‘g‘ri"],["مُعْوَجٌّ","qiyshiq"],["خَفِيفٌ","yengil"],["ثَقِيلٌ","og‘ir"],["مَتِينٌ","mustahkam"],["غَلِيظٌ","yo‘g‘on, qopol"],
+["شَجَرَةٌ","bir dona daraxt"],["لَوْحَةٌ","bir dona lavha, taxtacha"]]},
+{n:20,pages:"53–56-bet",name:"Daraxt qismlari, ranglar va mevalar",words:[
+["عِرْقٌ","tomir, ildiz","ko‘pligi: عُرُوقٌ"],["عُرُوقٌ","tomirlar, ildizlar","birligi: عِرْقٌ"],
+["غُصْنٌ","shox","ko‘pligi: أَغْصَانٌ"],["أَغْصَانٌ","shoxlar","birligi: غُصْنٌ"],
+["قِشْرٌ","po‘stloq, qobiq","ko‘pligi: قُشُورٌ"],["قُشُورٌ","po‘stloqlar, qobiqlar","birligi: قِشْرٌ"],
+["حَبٌّ","don","ko‘pligi: حُبُوبٌ"],["حُبُوبٌ","donlar","birligi: حَبٌّ"],
+["وَرَقٌ","barg","ko‘pligi: أَوْرَاقٌ"],["أَوْرَاقٌ","barglar","birligi: وَرَقٌ"],
+["زَهْرٌ","gul","ko‘pligi: أَزْهَارٌ"],["أَزْهَارٌ","gullar","birligi: زَهْرٌ"],
+["ثَمَرٌ","meva","ko‘pligi: أَثْمَارٌ"],["أَثْمَارٌ","mevalar","birligi: ثَمَرٌ"],
+["غَيْرٌ","boshqa, o‘zga"],["أَسْوَدُ","qora"],["أَبْيَضُ","oq"],["أَحْمَرُ","qizil"],["أَصْفَرُ","sariq"],["أَخْضَرُ","yashil"],["أَزْرَقُ","ko‘k"],["أَرْقَطُ","ola-bula, ola"],["أَجْوَفُ","ichi kovak"],
+["وَرَقَةٌ","bir dona barg"],["حَبَّةٌ","bir dona don"],["ثَمَرَةٌ","bir dona meva"],["زَهْرَةٌ","bir dona gul"],
+["بَيْضَاءُ","oq (muannas)"],["سَوْدَاءُ","qora (muannas)"],["حَمْرَاءُ","qizil (muannas)"],["صَفْرَاءُ","sariq (muannas)"],["خَضْرَاءُ","yashil (muannas)"],["زَرْقَاءُ","ko‘k (muannas)"],["رَقْطَاءُ","ola-bula (muannas)"],["جَوْفَاءُ","ichi kovak (muannas)"]]},
+];
+for(let n=7;n<=51;n++) if(!lessons.some(l=>l.n===n)) lessons.push({n,name:"Manbadan kiritiladi",words:[],pending:true});
+const $=id=>document.getElementById(id);let active=null,quizItems=[],qi=0,flashIndex=0,flashRevealed=false,sessionRight=0,sessionTotal=0;
+let totalCorrect=Number(localStorage.getItem('shifohiyya_correct')||0);$('score').textContent=totalCorrect;$('wordCount').textContent=lessons.reduce((s,l)=>s+l.words.length,0);
+function renderLessons(){const q=$('search').value.trim().toLowerCase();$('lessonList').innerHTML='';lessons.filter(l=>(l.n+' '+l.name).toLowerCase().includes(q)).forEach(l=>{const b=document.createElement('button');b.className='lesson'+(l.pending?' locked':'');b.innerHTML=`<strong>${l.n}-dars</strong><small>${l.pending?'Tez orada manba asosida to‘ldiriladi':l.name+' · '+l.words.length+' ta birlik'}</small>`;if(l.pending)b.disabled=true;else b.onclick=()=>openLesson(l.n);$('lessonList').appendChild(b)})}
+$('search').addEventListener('input',renderLessons);renderLessons();
+function openLesson(n){active=lessons.find(x=>x.n===n);$('panel').classList.add('active');$('lessonTitle').textContent=active.n+'-dars · '+active.name+(active.pages?' · '+active.pages:'');$('vocabView').innerHTML='<h2>Lug‘at</h2>'+active.words.map(w=>`<div class="word"><span class="arabic" lang="ar">${w[0]}</span><span class="translation">${w[1]}${w[2]?`<small style="display:block;color:#718078;margin-top:3px">${w[2]}</small>`:''}</span></div>`).join('');flashIndex=0;renderFlash();quizItems=[...active.words].sort(()=>Math.random()-.5);qi=0;showQuestion();showTab('vocab');$('panel').scrollIntoView({behavior:'smooth'})}
+function closeLesson(){$('panel').classList.remove('active')}
+function showTab(tab){['vocab','flash','quiz'].forEach(t=>{$(t+'View').hidden=t!==tab;$(t+'Tab').className='tab '+(t===tab?'active':'secondary')})}
+function renderFlash(){const w=active.words[flashIndex];$('flashArabic').textContent=w[0];$('flashTranslation').textContent=w[1];$('flashTranslation').hidden=!flashRevealed;$('flashCount').textContent=(flashIndex+1)+' / '+active.words.length}
+function flipFlash(){flashRevealed=!flashRevealed;renderFlash()}function nextFlash(){flashIndex=(flashIndex+1)%active.words.length;flashRevealed=false;renderFlash()}
+function showQuestion(){const w=quizItems[qi];$('qnum').textContent=(qi+1)+' / '+quizItems.length;$('bar').style.width=(qi/quizItems.length*100)+'%';$('question').textContent='“'+w[1]+'” so‘zining arabchasini toping.';let opts=[w[0]];while(opts.length<Math.min(4,active.words.length)){let x=active.words[Math.floor(Math.random()*active.words.length)][0];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('answers').innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.dir='rtl';b.onclick=()=>choose(b,o,w[0]);$('answers').appendChild(b)});$('feedback').textContent='';$('next').style.display='none'}
+function choose(btn,choice,answer){document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);sessionTotal++;if(choice===answer){btn.classList.add('correct');$('feedback').textContent='To‘g‘ri! Barakalla.';sessionRight++;totalCorrect++;localStorage.setItem('shifohiyya_correct',String(totalCorrect));$('score').textContent=totalCorrect}else{btn.classList.add('wrong');$('feedback').textContent='To‘g‘ri javob: '+answer} $('next').style.display='inline-block'}
+function nextQuestion(){qi++;if(qi>=quizItems.length){$('question').textContent='Dars testi yakunlandi!';$('answers').innerHTML='';$('feedback').textContent=`Ushbu sessiya natijasi: ${sessionRight}/${sessionTotal}.`; $('next').style.display='none';$('bar').style.width='100%';return}showQuestion()}
+// Supabase: brauzerda faqat publishable key ishlatiladi. Secret/service_role keyni hech qachon joylamang.
+const SB_URL='https://usafhcbelojqqjkbadgj.supabase.co';const SB_KEY='sb_publishable_1mjSBedKskmg-iv3GQWw2A_TsdQ9nEl';
+async function loadLeaderboard(){ $('leaderMessage').textContent='Reyting yuklanmoqda...';try{const r=await fetch(SB_URL+'/rest/v1/leaderboard?select=nickname,score,created_at&order=score.desc,created_at.asc&limit=20',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();$('leaderboard').innerHTML=data.length?'<table><thead><tr><th>#</th><th>Taxallus</th><th>Ball</th></tr></thead><tbody>'+data.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.nickname)}</td><td>${x.score}</td></tr>`).join('')+'</tbody></table>':'Hozircha natijalar yo‘q.';$('leaderMessage').textContent='Eng yaxshi 20 natija.'}catch(e){$('leaderMessage').textContent='Reyting ulanmagan yoki jadvalga ruxsat berilmagan. Supabase sozlamalarini tekshirish kerak.'}}
+async function submitScore(){const nick=$('nickname').value.trim();if(nick.length<2||nick.length>20){$('leaderMessage').textContent='Taxallus 2–20 belgidan iborat bo‘lsin.';return}if(sessionTotal===0){$('leaderMessage').textContent='Avval kamida bitta dars testini bajaring.';return}const score=Math.round(sessionRight/sessionTotal*100);$('leaderMessage').textContent='Natija yuborilmoqda...';try{const r=await fetch(SB_URL+'/rest/v1/leaderboard',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nickname:nick,score})});if(!r.ok)throw new Error('HTTP '+r.status);$('leaderMessage').textContent=`Natija yuborildi: ${score}%.`;loadLeaderboard()}catch(e){$('leaderMessage').textContent='Natija yuborilmadi. Supabase jadvali va ruxsatlarini tekshiramiz.'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+loadLeaderboard();
+</script></body></html>
